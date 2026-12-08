@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alberto Watch Company — timeless watches, crafted for every moment.">
+  <title>Alberto Watch Company | Timeless by Design</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #151817;
+      --cream: #f5f2eb;
+      --gold: #bd9659;
+      --muted: #777b75
+    }
+
+    * {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: #fff
+    }
+
+    h1,
+    h2,
+    h3,
+    .brand {
+      font-family: 'Playfair Display', serif
+    }
+
+    .navbar {
+      background: rgba(17, 21, 19, .96);
+      padding: 17px 0
+    }
+
+    .brand {
+      font-size: 1.65rem;
+      letter-spacing: 2px;
+      color: #fff !important
+    }
+
+    .brand span {
+      color: var(--gold)
+    }
+
+    .nav-link {
+      color: #e7e5df !important;
+      font-size: .83rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-left: 19px
+    }
+
+    .nav-link:hover {
+      color: var(--gold) !important
+    }
+
+    .hero {
+      min-height: 690px;
+      background: linear-gradient(90deg, rgba(8, 13, 12, .82), rgba(8, 13, 12, .2)), url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=2000&q=90') center/cover;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      padding: 130px 0 90px
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: .75rem;
+      font-weight: 700
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 7vw, 6.4rem);
+      line-height: 1.03;
+      max-width: 700px;
+      margin: 22px 0
+    }
+
+    .hero p {
+      color: #deded8;
+      max-width: 490px;
+      line-height: 1.9
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: #111;
+      padding: 13px 27px;
+      border-radius: 0;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase
+    }
+
+    .btn-gold:hover {
+      background: #d0ad75;
+      border-color: #d0ad75;
+      color: #111
+    }
+
+    .btn-outline-light {
+      border-radius: 0;
+      padding: 13px 27px;
+      font-size: .78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase
+    }
+
+    .section-pad {
+      padding: 100px 0
+    }
+
+    .section-title {
+      font-size: clamp(2.3rem, 4vw, 3.6rem);
+      margin: 12px 0 18px
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 590px;
+      line-height: 1.9
+    }
+
+    .product-card {
+      border: 0;
+      background: #f6f4ef;
+      height: 100%;
+      transition: transform .35s, box-shadow .35s;
+      overflow: hidden
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 40px #15181718
+    }
+
+    .product-image {
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eeece6;
+      overflow: hidden
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s
+    }
+
+    .product-card:hover img {
+      transform: scale(1.06)
+    }
+
+    .product-info {
+      padding: 22px 23px 25px
+    }
+
+    .product-info h3 {
+      font-size: 1.35rem;
+      margin-bottom: 7px
+    }
+
+    .product-info p {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: 12px
+    }
+
+    .price {
+      font-weight: 700;
+      letter-spacing: .5px
+    }
+
+    .story {
+      background: var(--cream)
+    }
+
+    .story-img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover
+    }
+
+    .feature {
+      display: flex;
+      gap: 17px;
+      margin-top: 27px
+    }
+
+    .feature-icon {
+      width: 43px;
+      height: 43px;
+      flex: 0 0 43px;
+      border: 1px solid #c5a36e;
+      color: #9d783e;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem
+    }
+
+    .feature h3 {
+      font-size: 1.12rem;
+      margin-bottom: 5px
+    }
+
+    .feature p {
+      font-size: .88rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.7
+    }
+
+    .banner {
+      background: linear-gradient(#101613b8, #101613b8), url('https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+      color: #fff;
+      text-align: center;
+      padding: 105px 0
+    }
+
+    .banner h2 {
+      font-size: clamp(2.5rem, 5vw, 4.4rem)
+    }
+
+    .newsletter {
+      background: var(--cream)
+    }
+
+    .newsletter .form-control {
+      border-radius: 0;
+      padding: 14px;
+      border: 1px solid #d8d3c8
+    }
+
+    footer {
+      background: #111715;
+      color: #d8d8d1;
+      padding: 65px 0 25px
+    }
+
+    footer a {
+      color: #c6c6bd;
+      text-decoration: none
+    }
+
+    footer a:hover {
+      color: var(--gold)
+    }
+
+    .footer-heading {
+      font-family: 'DM Sans';
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 18px
+    }
+
+    .social a {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #555;
+      margin-right: 7px
+    }
+
+    .small-muted {
+      color: #a6aaa3;
+      font-size: .88rem;
+      line-height: 1.8
+    }
+
+    .modal-content {
+      border-radius: 0;
+      border: 0
+    }
+
+    @media(max-width:991px) {
+      .nav-link {
+        margin-left: 0;
+        padding: 10px 0
+      }
+
+      .hero {
+        min-height: 620px
+      }
+
+      .story-img {
+        height: 400px
+      }
+    }
+
+    @media(max-width:575px) {
+      .section-pad {
+        padding: 72px 0
+      }
+
+      .hero {
+        min-height: 590px
+      }
+
+      .product-image {
+        height: 250px
+      }
+
+      .banner {
+        background-attachment: scroll
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand brand" href="#home">ALBERTO<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span
+          class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#collection">Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="#story">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="#craftsmanship">Craftsmanship</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">The art of keeping time</div>
+      <h1>Timeless style.<br>Every second.</h1>
+      <p>Discover watches designed with purpose, precision and a quiet confidence. Made to accompany every chapter of
+        your story.</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a href="#collection" class="btn btn-gold">Explore collection</a>
+        <a href="#story" class="btn btn-outline-light">Discover Alberto</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-pad" id="collection">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="eyebrow">Curated for you</div>
+          <h2 class="section-title">Our Signature Collection</h2>
+          <p class="section-lead mx-auto">From understated classics to bold modern designs, find the watch that feels
+            unmistakably yours.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-4">
+            <article class="product-card">
+              <div class="product-image"><img
+                  src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=85"
+                  alt="Elegant silver wristwatch"></div>
+              <div class="product-info">
+                <div class="eyebrow">Classic series</div>
+                <h3>The Heritage</h3>
+                <p>A refined silhouette for the moments that matter.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$249</span><button
+                    class="btn btn-sm btn-outline-dark rounded-0"
+                    onclick="showProduct('The Heritage','$249','A refined everyday classic with a polished case and timeless dial.')">Discover</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <article class="product-card">
+              <div class="product-image"><img
+                  src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=85"
+                  alt="Modern dark wristwatch"></div>
+              <div class="product-info">
+                <div class="eyebrow">Modern series</div>
+                <h3>The Vanguard</h3>
+                <p>Contemporary character with confident detailing.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$329</span><button
+                    class="btn btn-sm btn-outline-dark rounded-0"
+                    onclick="showProduct('The Vanguard','$329','A modern statement piece with a bold profile and considered details.')">Discover</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <article class="product-card">
+              <div class="product-image"><img
+                  src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=85"
+                  alt="Luxury gold wristwatch"></div>
+              <div class="product-info">
+                <div class="eyebrow">Luxe series</div>
+                <h3>The Élan</h3>
+                <p>Distinctive elegance, crafted to leave an impression.</p>
+                <div class="d-flex justify-content-between align-items-center"><span class="price">$399</span><button
+                    class="btn btn-sm btn-outline-dark rounded-0"
+                    onclick="showProduct('The Élan','$399','A luxurious design that brings a subtle touch of distinction to any occasion.')">Discover</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story section-pad" id="story">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6"><img class="story-img"
+              src="images.JPG"
+              alt="Watchmaker carefully working on a watch"></div>
+          <div class="col-lg-6">
+            <div class="eyebrow">A legacy in every detail</div>
+            <h2 class="section-title">More than a watch.<br>A way of seeing time.</h2>
+            <p class="section-lead">At Alberto, we believe a great watch is more than an instrument. It is a personal
+              signature — a reminder to make every moment count. Our design philosophy brings together enduring forms,
+              thoughtful details and a passion for precision.</p>
+            <a href="#craftsmanship" class="btn btn-gold mt-3">Our philosophy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="craftsmanship">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="eyebrow">Made with intention</div>
+          <h2 class="section-title">The Alberto Difference</h2>
+          <p class="section-lead mx-auto">Every detail has a purpose. Every finish has a feeling. Every Alberto watch is
+            designed to stand the test of time.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature">
+              <div class="feature-icon">✧</div>
+              <div>
+                <h3>Thoughtful Design</h3>
+                <p>Balanced proportions and considered details create a look that never goes out of style.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature">
+              <div class="feature-icon">◷</div>
+              <div>
+                <h3>Precision Focus</h3>
+                <p>Reliable timekeeping sits at the heart of every design we bring to life.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature">
+              <div class="feature-icon">◇</div>
+              <div>
+                <h3>Lasting Quality</h3>
+                <p>Carefully selected materials and considered construction are made for everyday wear.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner">
+      <div class="container">
+        <div class="eyebrow">Your time. Your story.</div>
+        <h2 class="my-3">Make every second<br>count.</h2>
+        <p class="text-white-50 mb-4">Find the piece that moves with you.</p><a href="#collection"
+          class="btn btn-gold">Find your Alberto</a>
+      </div>
+    </section>
+
+    <section class="newsletter section-pad" id="contact">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="eyebrow">Stay in the moment</div>
+            <h2 class="section-title">A little timeless inspiration.</h2>
+            <p class="section-lead mb-0">Sign up for collection launches, stories and news from Alberto Watch Company.
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <form id="newsletterForm" class="row g-2">
+              <div class="col-sm-8"><label for="email" class="visually-hidden">Email address</label><input id="email"
+                  type="email" class="form-control" placeholder="Your email address" required></div>
+              <div class="col-sm-4 d-grid"><button class="btn btn-gold" type="submit">Subscribe</button></div>
+              <div class="col-12"><small id="formMessage" class="text-success" role="status"></small></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5"><a class="brand text-decoration-none" href="#home">ALBERTO<span>.</span></a>
+          <p class="small-muted mt-3 pe-lg-5">Timeless by design. Discover watches that bring together confident style,
+            thoughtful details and the spirit of every moment.</p>
+          <div class="social mt-3"><a href="#contact" aria-label="Instagram">ig</a><a href="#contact"
+              aria-label="Facebook">f</a><a href="#contact" aria-label="Pinterest">p</a></div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Explore</div>
+          <p><a href="#collection">Collection</a></p>
+          <p><a href="#story">Our Story</a></p>
+          <p><a href="#craftsmanship">Craftsmanship</a></p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Help</div>
+          <p><a href="#contact">Contact us</a></p>
+          <p><a href="#contact">Shipping</a></p>
+          <p><a href="#contact">Care guide</a></p>
+        </div>
+        <div class="col-lg-3">
+          <div class="footer-heading">Get in touch</div>
+          <p class="small-muted">Questions about a timepiece?<br>We'd love to hear from you.</p><a href="muhammadhusnian1736227@gmail.com
+            ">hello@albertowatches.example</a>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small-muted"><span>© <span
+            id="year"></span> Alberto Watch Company. All rights reserved.</span><span>Timeless by design.</span></div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <div class="eyebrow">Alberto collection</div><button type="button" class="btn-close" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 pb-4">
+          <h2 id="productModalTitle" class="section-title fs-2"></h2>
+          <p id="productModalDescription" class="text-secondary"></p>
+          <div id="productModalPrice" class="price fs-5 mb-3"></div><a href="#contact" class="btn btn-gold"
+            data-bs-dismiss="modal">Enquire now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function showProduct(name, price, description) {
+      document.getElementById('productModalTitle').textContent = name;
+      document.getElementById('productModalPrice').textContent = price;
+      document.getElementById('productModalDescription').textContent = description;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('productModal')).show();
+    }
+    document.getElementById('newsletterForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('formMessage').textContent = 'Thank you for subscribing! (Demo form — connect a mailing service to collect emails.)';
+      this.reset();
+    });
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => link.addEventListener('click', () => {
+      const nav = document.getElementById('mainNav');
+      if (nav.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(nav).hide();
+    }));
+  </script>
+</body>
+
+</html>
